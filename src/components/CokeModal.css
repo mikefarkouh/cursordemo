@@ -1,0 +1,183 @@
+.coke-modal-root {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 42px;
+  overflow: hidden;
+}
+
+.coke-modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 6, 6, 0.55);
+  backdrop-filter: blur(2px);
+  animation: fade-in 0.3s ease both;
+}
+
+.coke-modal {
+  position: relative;
+  width: 100%;
+  max-height: 94%;
+  overflow: hidden;
+  border-radius: 28px 28px 42px 42px;
+  background: #ffffff;
+  color: var(--mml-ink);
+  padding: 10px 22px 26px;
+  box-shadow: 0 -18px 50px -10px rgba(0, 0, 0, 0.45);
+  animation: sheet-up 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes sheet-up {
+  from { transform: translateY(102%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* neutral (no color behind the bottle so the gif's white edges stay seamless) */
+.coke-modal__glow { display: none; }
+
+/* faint red fizz drifting up the white sheet */
+.coke-modal__fizzy-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.coke-modal__fizzy-bg span {
+  position: absolute;
+  bottom: -20px;
+  left: calc((var(--b) * 5.7%));
+  width: calc(4px + (var(--b) * 0.7px));
+  height: calc(4px + (var(--b) * 0.7px));
+  border-radius: 50%;
+  background: rgba(230, 26, 39, 0.07);
+  animation: modal-bubble linear infinite;
+  animation-duration: calc(6s + (var(--b) * 0.4s));
+  animation-delay: calc(var(--b) * -0.5s);
+}
+@keyframes modal-bubble {
+  0% { transform: translateY(0) translateX(0); opacity: 0; }
+  15% { opacity: 1; }
+  100% { transform: translateY(-620px) translateX(14px); opacity: 0; }
+}
+
+.coke-modal__topbar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+}
+.coke-modal__handle {
+  width: 42px; height: 5px; border-radius: 3px; background: #d9dae1;
+}
+.coke-modal__close {
+  position: absolute; right: -4px; top: 0;
+  width: 34px; height: 34px; border-radius: 50%;
+  background: #f0f0f3;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.15s ease;
+}
+.coke-modal__close:hover { background: #e2e2e8; }
+
+.coke-modal__wordmark-img {
+  position: relative; z-index: 4;
+  display: block;
+  width: 172px;
+  height: auto;
+  margin: 4px auto 8px;
+}
+
+.coke-modal__body { position: relative; z-index: 3; }
+
+.coke-modal__hero {
+  display: flex;
+  justify-content: center;
+  height: 166px;
+  margin: 0 0 2px;
+}
+
+.coke-modal__content { position: relative; z-index: 3; text-align: center; }
+
+.coke-modal__kicker {
+  font-size: 10px; font-weight: 800; letter-spacing: 0.16em;
+  color: var(--coke-red); margin-bottom: 6px;
+}
+.coke-modal__headline {
+  font-size: 26px; font-weight: 800; line-height: 1.08; letter-spacing: -0.01em;
+  color: var(--mml-ink); margin-bottom: 8px;
+}
+.coke-modal__headline em {
+  font-family: "Snell Roundhand", "Brush Script MT", cursive; font-style: italic;
+  font-weight: 700; font-size: 30px; color: var(--coke-red);
+}
+.coke-modal__slogan {
+  font-size: 14px; line-height: 1.4; color: var(--mml-grey-1);
+  margin: 0 auto 16px; max-width: 300px;
+}
+.coke-modal__slogan b { font-weight: 800; color: var(--mml-ink); }
+
+.coke-modal__form { display: flex; flex-direction: column; gap: 10px; }
+.coke-field {
+  background: #f5f5f7;
+  border-radius: 12px;
+  border: 2px solid #e3e3e8;
+  transition: border-color 0.15s ease;
+}
+.coke-field:focus-within { border-color: var(--coke-red); }
+.coke-field input {
+  width: 100%; height: 50px; border: none; background: transparent;
+  padding: 0 18px; font-size: 15px; color: #1a1a1a; border-radius: 12px;
+  outline: none;
+}
+.coke-field input::placeholder { color: #9a9aa2; }
+.coke-field--error { border-color: var(--coke-red); box-shadow: 0 0 0 3px rgba(230, 26, 39, 0.14); }
+.coke-field__msg {
+  display: block; text-align: left; font-size: 12px; font-weight: 600;
+  color: var(--coke-red); margin: -4px 2px 0;
+}
+
+.coke-btn {
+  height: 52px; border-radius: 12px; font-size: 15px; font-weight: 800;
+  letter-spacing: 0.01em; transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+.coke-btn:active { transform: scale(0.98); }
+.coke-btn--primary {
+  background: var(--coke-red); color: #fff;
+  box-shadow: 0 10px 24px -8px rgba(230, 26, 39, 0.55);
+}
+.coke-btn--primary:hover { background: #cf1621; box-shadow: 0 14px 30px -8px rgba(230, 26, 39, 0.7); }
+
+.coke-modal__dismiss {
+  display: block; margin: 14px auto 0; color: var(--mml-grey-1);
+  font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
+}
+.coke-modal__dismiss:hover { color: var(--mml-ink); }
+.coke-modal__legal {
+  font-size: 9.5px; line-height: 1.45; color: #a6a7b0;
+  margin: 12px auto 0; max-width: 290px;
+}
+
+/* success view */
+.coke-modal__success { position: relative; z-index: 3; text-align: center; padding-bottom: 4px; }
+.coke-modal__hero--success { height: 158px; margin-bottom: 0; }
+.coke-check {
+  width: 62px; height: 62px; margin: -6px auto 12px; border-radius: 50%;
+  background: var(--coke-red); display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 24px -8px rgba(230, 26, 39, 0.55);
+  animation: check-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+@keyframes check-pop { from { transform: scale(0); } to { transform: scale(1); } }
+.coke-modal__confirm {
+  font-size: 12px; color: var(--mml-grey-1); margin: 4px auto 18px;
+}
+.coke-modal__confirm b { font-weight: 700; color: var(--mml-ink); }
+
+.coke-modal__returning {
+  display: flex; align-items: center; justify-content: center; gap: 9px;
+  font-size: 13px; font-weight: 700; color: var(--coke-red); padding: 12px 0 2px;
+}
+.coke-modal__spinner {
+  width: 15px; height: 15px; border-radius: 50%;
+  border: 2px solid rgba(230, 26, 39, 0.25); border-top-color: var(--coke-red);
+  animation: coke-spin 0.7s linear infinite;
+}
+@keyframes coke-spin { to { transform: rotate(360deg); } }

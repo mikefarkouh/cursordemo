@@ -1,0 +1,113 @@
+.fpe-root {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  align-items: flex-end;
+  border-radius: 42px;
+  overflow: hidden;
+}
+
+.fpe__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 14, 0.4);
+  animation: fade-in 0.3s ease both;
+}
+
+.fpe {
+  position: relative;
+  width: 100%;
+  background: #fff;
+  color: #111;
+  border-radius: 22px 22px 42px 42px;
+  padding: 8px 16px 14px;
+  box-shadow: 0 -16px 44px -10px rgba(0, 0, 0, 0.4);
+  animation: sheet-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.fpe__header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 0 14px;
+}
+.fpe__handle {
+  position: absolute; top: 4px; left: 50%; transform: translateX(-50%);
+  width: 42px; height: 5px; border-radius: 3px; background: #d5d6dd;
+}
+.fpe__title { font-size: 17px; font-weight: 800; letter-spacing: 0.04em; }
+.fpe__close {
+  position: absolute; right: 2px; top: 8px;
+  width: 30px; height: 30px; border-radius: 50%; background: #f0f0f3;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.fpe__tiles { display: flex; flex-direction: column; gap: 12px; }
+
+.fpe-tile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 1px solid var(--mml-grey-2);
+  border-radius: 14px;
+  padding: 14px;
+  background: #fff;
+}
+.fpe-tile__main { flex: 1; min-width: 0; }
+.fpe-tile__brand { display: flex; align-items: center; margin-bottom: 6px; height: 20px; }
+.fpe-tile__desc { font-size: 11.5px; line-height: 1.35; color: var(--mml-grey-1); }
+
+.fpe-btn {
+  flex-shrink: 0;
+  background: #111; color: #fff;
+  font-size: 11px; font-weight: 800; letter-spacing: 0.04em;
+  padding: 11px 14px; border-radius: 9px; white-space: nowrap;
+}
+
+/* Coca-Cola tile emphasis */
+.fpe-tile--coke {
+  text-align: left;
+  border: 1.5px solid var(--coke-red);
+  background: linear-gradient(120deg, #fff 60%, #fff2f3 100%);
+  box-shadow: 0 8px 22px -12px rgba(230, 26, 39, 0.7);
+  position: relative;
+  overflow: hidden;
+}
+.fpe-tile__brand--coke { gap: 7px; }
+.fpe-tile__bottle {
+  display: inline-flex;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.25));
+  animation: bottle-tilt 3s ease-in-out infinite;
+}
+@keyframes bottle-tilt {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+.fpe-tile__wordmark-img {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+.fpe-btn--coke {
+  background: linear-gradient(120deg, #e61a27, #b3141d);
+  box-shadow: 0 6px 16px -6px rgba(230, 26, 39, 0.9);
+}
+
+/* brand marks */
+.mml-logo {
+  display: flex; align-items: center; gap: 4px;
+  font-size: 11px; font-weight: 800; font-style: italic; color: #1a3a6b;
+  letter-spacing: 0.02em;
+}
+.mml-logo b { color: #0a1f4d; }
+.mml-logo__brackets { color: #2b6cd4; font-style: normal; }
+.hbo-logo {
+  font-size: 15px; font-weight: 800; color: #000; letter-spacing: -0.02em;
+}
+.hbo-logo span { font-weight: 500; }
+
+.fpe__homebar {
+  width: 134px; height: 5px; border-radius: 3px; background: #000; margin: 14px auto 2px;
+}

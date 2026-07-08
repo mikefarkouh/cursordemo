@@ -1,0 +1,163 @@
+:root {
+  --mml-ink: #101114;
+  --mml-grey-1: #6b6d78;
+  --mml-grey-2: #c1c2ca;
+  --mml-grey-bg: #f4f4f6;
+  --mml-white: #fdfdfd;
+  --dayton-red: #d81e34;
+  --dayton-red-dark: #a3132a;
+  --slu-blue: #1866c9;
+  --slu-blue-dark: #0f3d8a;
+  --live-red: #e8112d;
+  --coke-red: #e61a27;
+  --coke-red-dark: #b3141d;
+  --coke-cola: #2a0d06;
+
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: radial-gradient(circle at 50% 0%, #23262e 0%, #0c0d11 60%, #06070a 100%);
+  color: #fff;
+  overflow: hidden;
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  min-height: 100%;
+  padding: 24px 12px;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* ---------- Phone frame ---------- */
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.phone {
+  position: relative;
+  width: 375px;
+  height: 812px;
+  background: #000;
+  border-radius: 52px;
+  padding: 12px;
+  box-shadow: 0 0 0 12px #17181c, 0 0 0 13px #2c2e35,
+    0 40px 80px -20px rgba(0, 0, 0, 0.8);
+  flex-shrink: 0;
+}
+
+.phone__screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 42px;
+  overflow: hidden;
+  background: var(--mml-white);
+  display: flex;
+  flex-direction: column;
+}
+
+.phone__notch {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 148px;
+  height: 30px;
+  background: #000;
+  border-radius: 0 0 18px 18px;
+  z-index: 60;
+}
+
+.stage__caption {
+  color: #9a9db0;
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  text-align: center;
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+.stage__caption b {
+  color: #e7e9f2;
+}
+
+.replay-btn {
+  align-self: center;
+  color: #cfd2e2;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.replay-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.32);
+}
+
+/* floating affordance to re-open the ended options once dismissed */
+.reopen-bar {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 28px;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(17, 18, 22, 0.92);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 12px 30px -10px rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  animation: sheet-up 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.reopen-bar__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--coke-red);
+}

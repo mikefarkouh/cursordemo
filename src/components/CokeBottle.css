@@ -1,0 +1,89 @@
+.coke-bottle {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The attached line-art gif is black-on-white. On the white modal the white
+   background is seamless, so the black bottle line-art floats cleanly with no
+   card or blend. The frame clips the oversized gif so it never covers copy. */
+.coke-bottle__frame {
+  width: 150px;
+  height: 166px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: bottle-float 4.6s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+
+.coke-bottle__gif {
+  height: 190%;
+  width: auto;
+  object-fit: contain;
+  user-select: none;
+  /* push the gif's near-white backdrop to pure white so it melts into the
+     modal, while keeping the black line-art crisp */
+  filter: brightness(1.08) contrast(1.35);
+  /* crop ~10% off the top (empty space above the cap) so the gif's background
+     can never overlap the red Coca-Cola logo above it */
+  clip-path: inset(12% 0 0 0);
+  transform: translateY(-6%);
+}
+
+@keyframes bottle-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(2deg);
+  }
+}
+
+/* Fizz burst on success (red tones for the white modal) */
+.coke-bottle__fizz {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 0;
+  height: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.coke-bottle__fizz span {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff6b73, #e61a27);
+  opacity: 0;
+}
+
+.coke-bottle--fizz .coke-bottle__fizz span {
+  animation: fizz-pop 1.15s ease-out forwards;
+  animation-delay: calc(var(--i) * 40ms);
+}
+
+.coke-bottle--fizz .coke-bottle__fizz span:nth-child(odd) {
+  background: radial-gradient(circle at 30% 30%, #ffb3b8, #c8121c);
+}
+
+@keyframes fizz-pop {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.3);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(calc((var(--i) - 7) * 16px), -120px) scale(1);
+  }
+}
