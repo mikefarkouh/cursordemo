@@ -5,15 +5,17 @@ import "./CokeModal.css";
 interface Props {
   onDismiss: () => void;
   onExtend: () => void;
+  onProvider: () => void;
   startSent?: boolean;
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-export default function CokeModal({ onDismiss, onExtend, startSent = false }: Props) {
+export default function CokeModal({ onDismiss, onExtend, onProvider, startSent = false }: Props) {
   const [email, setEmail] = useState(startSent ? "fan@example.com" : "");
   const [error, setError] = useState(false);
   const [sent, setSent] = useState(startSent);
+  const canSubmit = email.includes("@") && email.includes(".");
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -83,13 +85,17 @@ export default function CokeModal({ onDismiss, onExtend, startSent = false }: Pr
                   />
                 </div>
                 {error && <span className="coke-field__msg">Please enter a valid email address.</span>}
-                <button type="submit" className="coke-btn coke-btn--primary">
+                <button
+                  type="submit"
+                  className="coke-btn coke-btn--primary"
+                  disabled={!canSubmit}
+                >
                   Unlock 30 more minutes
                 </button>
               </form>
 
-              <button className="coke-modal__dismiss" onClick={onDismiss}>
-                No thanks, maybe later
+              <button className="coke-modal__dismiss" onClick={onProvider}>
+                Watch Unlimited with TV Provider
               </button>
               <p className="coke-modal__legal">
                 By continuing you agree to receive marketing emails from The Coca-Cola Company. Prototype — no data is stored.

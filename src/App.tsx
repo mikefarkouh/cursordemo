@@ -3,7 +3,7 @@ import GameCenterScreen, { type VideoMode } from "./components/GameCenterScreen"
 import CokeModal from "./components/CokeModal";
 import FreePreviewEndedModal from "./components/FreePreviewEndedModal";
 
-type PreviewState = "initial" | "ended" | "extended";
+type PreviewState = "initial" | "ended" | "extended" | "provider";
 type Modal = "coke" | "ended" | null;
 
 const PREVIEW_SECONDS = 10;
@@ -27,6 +27,8 @@ function readInitial(): { preview: PreviewState; modal: Modal; seconds: number; 
       return { preview: "extended", modal: null, seconds: EXTENDED_SECONDS, playing: false };
     case "playing":
       return { preview: "extended", modal: null, seconds: EXTENDED_SECONDS, playing: true };
+    case "provider":
+      return { preview: "provider", modal: null, seconds: 0, playing: false };
     default:
       return { preview: "initial", modal: null, seconds: PREVIEW_SECONDS, playing: false };
   }
@@ -67,6 +69,11 @@ export default function App() {
 
   const handlePlayExtended = useCallback(() => setExtendedPlaying(true), []);
 
+  const handleProvider = useCallback(() => {
+    setModal(null);
+    setPreviewState("provider");
+  }, []);
+
   const handleDismissCoke = useCallback(() => setModal("ended"), []);
   const reopenCoke = useCallback(() => setModal("coke"), []);
   const closeEnded = useCallback(() => setModal(null), []);
@@ -81,6 +88,8 @@ export default function App() {
   const videoMode: VideoMode =
     previewState === "initial"
       ? "live"
+      : previewState === "provider"
+      ? "provider"
       : previewState === "extended"
       ? extendedPlaying
         ? "extendedPlaying"
@@ -92,6 +101,7 @@ export default function App() {
 
   const caption = useMemo(() => {
     if (previewState === "initial") return <>Free preview expires in <b>{seconds}s</b> — then Coca-Cola steps in.</>;
+    if (previewState === "provider") return <>Signed in with your <b>TV provider</b> — unlimited streaming unlocked.</>;
     if (previewState === "extended")
       return extendedPlaying ? (
         <>Enjoy <b>30 more minutes</b> of live hoops — the clock is running, from Coke.</>
@@ -129,6 +139,7 @@ export default function App() {
             <CokeModal
               onDismiss={handleDismissCoke}
               onExtend={handleExtend}
+              onProvider={handleProvider}
               startSent={new URLSearchParams(window.location.search).get("state") === "success"}
             />
           )}

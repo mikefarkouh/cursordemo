@@ -145,9 +145,13 @@
   box-shadow: 0 10px 24px -8px rgba(230, 26, 39, 0.55);
 }
 .coke-btn--primary:hover { background: #cf1621; box-shadow: 0 14px 30px -8px rgba(230, 26, 39, 0.7); }
+.coke-btn--primary:disabled {
+  background: #e6e6ea; color: #a7a7b0; box-shadow: none; cursor: not-allowed;
+}
+.coke-btn--primary:disabled:active { transform: none; }
 
 .coke-modal__dismiss {
-  display: block; margin: 14px auto 0; color: var(--mml-grey-1);
+  display: block; margin: 14px auto 0; color: #4a4a52;
   font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px;
 }
 .coke-modal__dismiss:hover { color: var(--mml-ink); }

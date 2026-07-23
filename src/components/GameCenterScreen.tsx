@@ -3,7 +3,7 @@ import StatusBar from "./StatusBar";
 import { GAME, TEAM_STATS, TICKER } from "../data";
 import "./GameCenterScreen.css";
 
-export type VideoMode = "live" | "frozen" | "extendedPaused" | "extendedPlaying";
+export type VideoMode = "live" | "frozen" | "extendedPaused" | "extendedPlaying" | "provider";
 
 interface Props {
   videoMode: VideoMode;
@@ -20,6 +20,18 @@ function CokeCountPill({ label }: { label: string }) {
       <span className="coke-count-pill__sep">—</span>
       <span className="coke-count-pill__from">From</span>
       <img className="coke-count-pill__coke-img" src="/assets/coke_word.png" alt="Coke" />
+    </div>
+  );
+}
+
+function ProviderPill() {
+  return (
+    <div className="provider-pill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="4" width="20" height="13" rx="2" />
+        <path d="M8 21h8" />
+      </svg>
+      <span>Provider</span>
     </div>
   );
 }
@@ -46,19 +58,19 @@ function TntBug() {
 }
 
 function Video({ mode, timerLabel, onPlayExtended }: { mode: VideoMode; timerLabel: string; onPlayExtended?: () => void }) {
-  // both the initial preview and the "playing" extended window show the still broadcast
-  if (mode === "live" || mode === "extendedPlaying") {
+  // the initial preview, extended "playing", and provider windows all show the still broadcast
+  if (mode === "live" || mode === "extendedPlaying" || mode === "provider") {
     return (
       <div className="video video--live">
         <img className="video__still" src="/assets/basketball.png" alt="Live game broadcast" />
-        {mode === "live" ? (
+        {mode === "live" && (
           <div className="timer-pill">
             <span className="timer-pill__badge">FREE PREVIEW</span>
             <span className="timer-pill__clock">{timerLabel}</span>
           </div>
-        ) : (
-          <CokeCountPill label={timerLabel} />
         )}
+        {mode === "extendedPlaying" && <CokeCountPill label={timerLabel} />}
+        {mode === "provider" && <ProviderPill />}
       </div>
     );
   }
